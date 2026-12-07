@@ -1,6 +1,6 @@
 # Publishes to PyPI when you create a GitHub Release.
 # One-time setup on pypi.org: Account -> Publishing -> "Add a pending publisher"
-#   project: dataglance, owner: AnmolAdhikari, repo: dataglance, workflow: publish.yml, environment: pypi
+#   project: pandas-dataglance, owner: AnmolAdhikari, repo: dataglance, workflow: publish.yml, environment: pypi
 name: Publish to PyPI
 
 on:

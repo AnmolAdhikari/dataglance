@@ -3,8 +3,8 @@
 **`head()` shows you the top. `tail()` shows you the bottom. The problem is usually in the middle.**
 
 [![CI](https://github.com/AnmolAdhikari/dataglance/actions/workflows/ci.yml/badge.svg)](https://github.com/AnmolAdhikari/dataglance/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/dataglance.svg)](https://pypi.org/project/dataglance/)
-[![Python](https://img.shields.io/pypi/pyversions/dataglance.svg)](https://pypi.org/project/dataglance/)
+[![PyPI](https://img.shields.io/pypi/v/pandas-dataglance.svg)](https://pypi.org/project/pandas-dataglance/)
+[![Python](https://img.shields.io/pypi/pyversions/pandas-dataglance.svg)](https://pypi.org/project/pandas-dataglance/)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnmolAdhikari/dataglance/blob/main/examples/quickstart.ipynb)
 
 ## The story
@@ -22,8 +22,10 @@ year (2062) instead of 2026. Someone rounded ages to the nearest 5. And the last
 `dataglance` is the look you should take before you trust a table.
 
 ```bash
-pip install dataglance
+pip install pandas-dataglance
 ```
+
+(The package is `pandas-dataglance` on PyPI; you import it as `dataglance`.)
 
 ```python
 import dataglance as dg

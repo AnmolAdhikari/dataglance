@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "dataglance"
+name = "pandas-dataglance"
 dynamic = ["version"]
 description = "See all of a pandas DataFrame, not just head() and tail(): describe() for every column type with the problems worth fixing, rows from the middle, the fewest rows that show everything, and honest group comparisons."
 readme = "README.md"

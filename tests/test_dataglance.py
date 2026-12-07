@@ -34,6 +34,8 @@ def test_infer_kind_id_and_text_and_nullable_dtypes():
     assert dg.infer_kind(pd.Series(["x", "y", None, "x"], dtype="string")) == "category"
     assert dg.infer_kind(pd.Series([True, False, None], dtype="boolean")) == "boolean"
     assert dg.infer_kind(pd.Series(pd.to_datetime(["2026-01-01", "2026-02-01"]))) == "date"
+    assert dg.infer_kind(pd.Series([1.0, 0.0, 1.0, np.nan], dtype=object)) == "boolean"     # bools after a concat
+    assert dg.infer_kind(pd.Series([1.5, 2, 3.25, 4, None], dtype=object)) == "number"
 
 
 # ------------------------------------------------------------------ describe on the example

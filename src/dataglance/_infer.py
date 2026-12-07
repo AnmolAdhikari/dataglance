@@ -109,6 +109,13 @@ def infer_kind(s: pd.Series) -> str:
         if _id_like(valid, n_unique):
             return "id"
         return "number"
+    if pd.api.types.is_object_dtype(s) and not valid.map(lambda v: isinstance(v, str)).any():
+        # an object column that holds only Python numbers or bools (e.g. after concat with a NaN row)
+        num = pd.to_numeric(valid, errors="coerce")
+        if num.notna().all():
+            if n_unique == 2 and set(num.astype(float).unique()) <= {0.0, 1.0}:
+                return "boolean"
+            return "id" if _id_like(num, n_unique) else "number"
     if not is_texty(s):
         return "category"
     txt = valid.astype("string").str.strip()
@@ -151,6 +158,8 @@ def numeric_view(s: pd.Series, kind: str) -> pd.Series:
         x = to_number(s.mask(null_token_mask(s)))
     elif kind in ("number", "id", "boolean") and pd.api.types.is_numeric_dtype(s):
         x = s.astype(float)
+    elif kind in ("number", "id", "boolean") and pd.api.types.is_object_dtype(s):
+        x = pd.to_numeric(s, errors="coerce").astype(float)
     else:
         return pd.Series(np.nan, index=s.index, dtype=float)
     codes = sentinel_values(x)

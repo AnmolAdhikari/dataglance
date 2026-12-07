@@ -70,4 +70,5 @@ def make_example(n: int = 1200, seed: int = 0) -> pd.DataFrame:
                  school_year="2082/83")
     df = pd.concat([df, pd.DataFrame([total])], ignore_index=True)
     df["student_id"] = df["student_id"].astype("Int64")
+    df["passed"] = df["passed"].astype("boolean")                 # stays True/False on every pandas version
     return df
